@@ -1,0 +1,31 @@
+name: app_pfe
+description: A new Flutter project.
+
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=2.18.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  path_provider: ^2.1.5
+  permission_handler: ^11.3.0
+  mobile_scanner: ^4.0.0 # Utilisez la dernière version stable
+  flutter_secure_storage: ^8.0.0
+  geocoding: ^3.0.0
+  geolocator: ^10.1.0
+  google_maps_flutter: ^2.5.3
+  # Supprimez complètement google_maps_flutter_web
+  http: ^1.4.0
+  intl: ^0.20.2
+  lottie: ^3.3.1
+  qr_flutter: ^4.1.0
+  shared_preferences: ^2.2.0
+  url_launcher: ^6.2.5
+  # Supprimez complètement js
+flutter:
+  uses-material-design: true
+  assets:
+    - images/

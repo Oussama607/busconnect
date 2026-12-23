@@ -1,0 +1,678 @@
+/* notifications.css */
+
+/* Import des variables et styles de base (similaire à utilisateur.css) */
+:root {
+    --primary-color: #2c5282; /* Bleu profond */
+    --primary-light: #3182ce; /* Bleu clair */
+    --primary-dark: #1a365d; /* Bleu très foncé */
+    --secondary-color: #d69e2e; /* Or/Jaune */
+    --success-color: #38a169; /* Vert */
+    --danger-color: #e53e3e; /* Rouge */
+    --warning-color: #dd6b20; /* Orange */
+    --info-color: #3182ce; /* Bleu info */
+    --light-bg: #f7fafc; /* Fond très clair */
+    --gray-100: #f7fafc;
+    --gray-200: #edf2f7;
+    --gray-300: #e2e8f0;
+    --gray-400: #cbd5e0;
+    --gray-500: #a0aec0;
+    --gray-600: #718096;
+    --gray-700: #4a5568;
+    --gray-800: #2d3748; /* Texte principal */
+    --gray-900: #1a202c;
+    --white: #ffffff;
+    --border-radius: 0.375rem; /* 6px */
+    --border-radius-lg: 0.5rem; /* 8px */
+    --box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    --box-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --box-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --transition: all 0.2s ease-in-out;
+    --font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans",
+      "Helvetica Neue", sans-serif;
+  }
+  
+  body {
+    font-family: var(--font-family);
+    color: var(--gray-800);
+    background-color: var(--light-bg);
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  *,
+  *:before,
+  *:after {
+    box-sizing: inherit;
+  }
+  
+  /* CONTENEUR PRINCIPAL */
+  .notifications-container {
+    max-width: 1280px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+  
+  /* PAPIER PRINCIPAL */
+  .notifications-paper {
+    background-color: var(--white);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--box-shadow-md);
+    padding: 1.5rem 2rem;
+    transition: var(--transition);
+    border: 1px solid var(--gray-200);
+  }
+  
+  /* EN-TÊTE */
+  .notifications-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--gray-300);
+    gap: 1rem;
+  }
+  
+  .notifications-title {
+    font-weight: 700 !important;
+    color: var(--primary-dark) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    margin: 0 !important;
+    font-size: 1.75rem !important;
+  }
+  
+  /* BOUTONS GÉNÉRIQUES */
+  .btn-primary,
+  .btn-secondary {
+    border-radius: var(--border-radius) !important;
+    transition: var(--transition) !important;
+    box-shadow: var(--box-shadow) !important;
+    text-transform: none !important;
+    font-weight: 600 !important;
+    padding: 0.6rem 1.2rem !important;
+    font-size: 0.9rem !important;
+    line-height: 1.5 !important;
+  }
+  .btn-primary {
+    background-color: var(--primary-color) !important;
+    color: var(--white) !important;
+    border: 1px solid var(--primary-color) !important;
+  }
+  .btn-primary:hover {
+    background-color: var(--primary-dark) !important;
+    border-color: var(--primary-dark) !important;
+    box-shadow: var(--box-shadow-md) !important;
+    transform: translateY(-1px);
+  }
+  .btn-primary:disabled {
+    background-color: var(--gray-400) !important;
+    color: var(--gray-600) !important;
+    border-color: var(--gray-400) !important;
+    box-shadow: none !important;
+    cursor: not-allowed;
+  }
+  .btn-primary .MuiCircularProgress-root {
+    color: var(--white) !important;
+  }
+  .btn-secondary {
+    background-color: var(--white) !important;
+    color: var(--gray-700) !important;
+    border: 1px solid var(--gray-300) !important;
+  }
+  .btn-secondary:hover {
+    background-color: var(--gray-100) !important;
+    border-color: var(--gray-400) !important;
+    box-shadow: var(--box-shadow-md) !important;
+  }
+  .btn-secondary:disabled {
+    background-color: var(--gray-100) !important;
+    color: var(--gray-400) !important;
+    border-color: var(--gray-300) !important;
+    box-shadow: none !important;
+    cursor: not-allowed;
+  }
+  
+  /* Bouton Ajouter spécifique */
+  .add-button {
+    padding: 0.75rem 1.5rem !important;
+  }
+  
+  /* RECHERCHE */
+  .filter-container {
+    margin-bottom: 1.5rem;
+    display: flex;
+    gap: 1rem;
+  }
+  .search-container {
+    flex-grow: 1;
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    border: 1px solid var(--gray-300);
+    transition: var(--transition);
+    display: flex; /* Pour aligner InputBase */
+  }
+  .search-container:focus-within {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.2);
+  }
+  .search-input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 0;
+    font-size: 1rem;
+    color: var(--gray-800);
+    border: none;
+    background: transparent;
+    flex: 1; /* Prend l'espace */
+  }
+  .search-input::placeholder {
+    color: var(--gray-500);
+    opacity: 1;
+  }
+  .search-icon {
+    color: var(--gray-400);
+    margin-left: 0.75rem;
+    margin-right: 0.5rem;
+  }
+  
+  /* LISTE NOTIFICATIONS */
+  .notifications-list {
+  }
+  .notification-item {
+    transition: var(--transition);
+    padding: 1.25rem 1.5rem !important;
+  }
+  .notification-item:hover {
+    background-color: var(--gray-100);
+  }
+  .notification-item:last-child .MuiDivider-root {
+    display: none;
+  }
+  .notification-content {
+    display: flex;
+    width: 100%;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .notification-avatar {
+    background-color: var(--primary-light) !important;
+    color: var(--white) !important;
+  }
+  .notification-details {
+    flex-grow: 1;
+    padding-right: 1rem;
+  }
+  .notification-title {
+    font-weight: 600 !important;
+    color: var(--gray-900) !important;
+    margin-bottom: 0.25rem !important;
+  }
+  .notification-message {
+    color: var(--gray-700) !important;
+    font-size: 0.9rem !important;
+    line-height: 1.5;
+    margin-bottom: 0.75rem !important;
+  }
+  .notification-meta {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  
+  /* CHIPS */
+  .chip {
+    background-color: var(--gray-200) !important;
+    color: var(--gray-700) !important;
+    font-size: 0.75rem !important;
+    height: 24px !important;
+    padding: 0 8px !important;
+    border-radius: 12px !important;
+  }
+  .chip .MuiChip-icon {
+    color: var(--gray-600) !important;
+    font-size: 0.875rem !important;
+    margin-left: 4px !important;
+    margin-right: -4px !important;
+  }
+  .chip.chip-user {
+    background-color: #e0f2fe !important;
+    color: #0c54a0 !important;
+  }
+  .chip.chip-scheduled {
+    background-color: #d1fae5 !important;
+    color: #065f46 !important;
+  }
+  .chip.chip-past {
+    background-color: var(--gray-300) !important;
+    color: var(--gray-600) !important;
+  }
+  
+  /* ACTIONS LISTE (Edit/Delete) */
+  .notification-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .icon-button {
+    padding: 6px !important;
+    border-radius: 50% !important;
+    transition: var(--transition) !important;
+    color: var(--gray-600) !important;
+    background-color: transparent !important;
+  }
+  .icon-button:hover {
+    background-color: var(--gray-200) !important;
+    color: var(--gray-800) !important;
+  }
+  .icon-button-edit:hover {
+    background-color: rgba(49, 130, 206, 0.1) !important;
+    color: var(--primary-light) !important;
+  }
+  .icon-button-delete:hover {
+    background-color: rgba(229, 62, 62, 0.1) !important;
+    color: var(--danger-color) !important;
+  }
+  
+  /* CONFIRMATION DELETE */
+  .delete-confirm {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .confirm-yes,
+  .confirm-no {
+    padding: 0.25rem 0.6rem !important;
+    font-size: 0.75rem !important;
+    border-radius: var(--border-radius) !important;
+    font-weight: 600 !important;
+    transition: var(--transition);
+    min-width: 40px;
+    text-transform: none !important;
+  }
+  .confirm-yes {
+    background-color: var(--danger-color);
+    color: var(--white);
+    border: 1px solid var(--danger-color);
+  }
+  .confirm-yes:hover {
+    background-color: #c53030;
+    border-color: #c53030;
+  }
+  .confirm-no {
+    background-color: var(--gray-300);
+    color: var(--gray-800);
+    border: 1px solid var(--gray-300);
+  }
+  .confirm-no:hover {
+    background-color: var(--gray-400);
+    border-color: var(--gray-400);
+  }
+  
+  /* === MODAL & FORMULAIRE V2 === */
+  
+  .modal-v2 .MuiDialog-paper {
+    border-radius: var(--border-radius-lg) !important;
+    box-shadow: var(--box-shadow-lg) !important;
+    max-width: 650px !important;
+    overflow: hidden; /* Empêche le scroll bizarre */
+    max-height: 90vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  
+  .modal-content-v2 {
+    padding: 2rem 1.5rem !important;
+    background-color: var(--white) !important;
+    overflow-y: auto !important;
+    flex: 1 !important;
+  }
+  
+  .modal-footer-v2 {
+    padding: 1rem 1.5rem !important;
+    background-color: var(--white) !important;
+    border-top: 1px solid var(--gray-200);
+    display: flex !important;
+    justify-content: flex-end !important;
+    gap: 0.75rem !important;
+    position: sticky !important;
+    bottom: 0 !important;
+    background-color: var(--white) !important;
+    z-index: 1 !important;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05) !important;
+  }
+  
+  /* En-tête V2 */
+  .modal-header-v2 {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+    color: var(--white);
+    display: flex !important;
+    align-items: center !important;
+    gap: 1rem !important;
+    padding: 1.25rem 1.5rem !important;
+    /* Les border-radius sont déjà sur MuiDialog-paper */
+  }
+  .modal-header-v2 .header-icon {
+    font-size: 2rem !important;
+    opacity: 0.8;
+  }
+  .modal-header-v2 .header-subtitle {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-size: 0.85rem !important;
+    font-weight: 400 !important;
+    margin-top: 0.25rem !important;
+  }
+  
+  /* Formulaire Groupe & Label V2 */
+  .form-group-v2 {
+    margin-bottom: 1.5rem !important;
+  }
+  .form-label-v2 {
+    display: block !important;
+    margin-bottom: 0.5rem !important;
+    font-weight: 600 !important;
+    color: var(--gray-700) !important;
+    font-size: 0.875rem !important;
+  }
+  
+  /* PAS d'astérisque pour les champs requis */
+  .form-label-v2.Mui-required::after {
+    display: none !important;
+  }
+  
+  /* Inputs V2 (TextField, Select) */
+  .form-control-v2 .MuiInputBase-root {
+    background-color: var(--gray-100) !important;
+    border-radius: var(--border-radius) !important;
+    border: 1px solid var(--gray-300) !important;
+    box-shadow: none !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    font-size: 0.9rem !important; /* Taille police input */
+  }
+  .form-control-v2 .MuiOutlinedInput-notchedOutline {
+    border: none !important;
+  } /* Cacher bordure MUI */
+  .form-control-v2 .MuiInputBase-root:hover {
+    border-color: var(--gray-400) !important;
+  }
+  .form-control-v2 .MuiInputBase-root.Mui-focused {
+    border-color: var(--primary-light) !important;
+    background-color: var(--white) !important;
+    box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15) !important;
+  }
+  .form-control-v2 .MuiInputBase-input {
+    padding: 12px 14px !important;
+  }
+  .form-control-v2 .MuiInputBase-input::placeholder {
+    color: var(--gray-500) !important;
+    opacity: 1 !important;
+  }
+  .form-control-v2 .MuiInputAdornment-root .input-icon {
+    color: var(--gray-500) !important;
+  }
+  .select-placeholder {
+    color: var(--gray-500);
+    font-style: italic;
+    font-size: 0.9rem;
+  } /* Placeholder Select */
+  
+  /* Compteur caractères */
+  .char-counter {
+    text-align: right !important;
+    font-size: 0.75rem !important;
+    color: var(--gray-500) !important;
+    margin-top: 4px !important;
+    margin-right: 8px !important;
+  }
+  
+  /* Toolbar Message */
+  .message-toolbar {
+    background-color: var(--gray-100);
+    padding: 0.5rem;
+    border: 1px solid var(--gray-300);
+    border-bottom: none;
+    border-top-left-radius: var(--border-radius);
+    border-top-right-radius: var(--border-radius);
+  }
+  .message-toolbar .MuiToggleButtonGroup-root {
+    box-shadow: none;
+    height: auto;
+  }
+  .message-toolbar .MuiToggleButton-root {
+    border: 1px solid var(--gray-300) !important;
+    color: var(--gray-600);
+    padding: 6px 12px;
+    border-radius: 4px !important;
+    margin: 0 4px;
+    transition: all 0.2s ease;
+  }
+  .message-toolbar .MuiToggleButton-root:hover {
+    background-color: var(--gray-200) !important;
+    border-color: var(--gray-400) !important;
+  }
+  .message-toolbar .MuiToggleButton-root.Mui-selected {
+    background-color: var(--primary-light) !important;
+    color: var(--white) !important;
+    border-color: var(--primary-color) !important;
+  }
+  .message-toolbar .MuiToggleButton-root.Mui-selected:hover {
+    background-color: var(--primary-color) !important;
+  }
+  
+  /* Textarea V2 pour taille carrée */
+  .form-control-textarea.form-control-v2 .MuiInputBase-root {
+    padding: 0 !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    border-top: none !important;
+  }
+  .form-control-textarea.form-control-v2 .MuiInputBase-input {
+    padding: 12px 14px !important;
+    min-height: 80px !important; /* Réduire la hauteur minimale */
+    resize: vertical !important;
+  }
+  
+  /* Force la hauteur du textarea */
+  .form-control-textarea.form-control-v2 textarea {
+    min-height: 80px !important;
+    max-height: 120px !important;
+  }
+  
+  /* Checkbox V2 */
+  .checkbox-group {
+    margin-top: -0.5rem !important;
+    margin-bottom: 0 !important;
+  }
+  .checkbox-group .form-label-v2 {
+    font-weight: 500 !important;
+    color: var(--gray-800) !important;
+    display: inline-flex !important;
+    align-items: center;
+  } /* Ajuster label checkbox */
+  .checkbox-group .custom-checkbox {
+    padding: 6px !important;
+    margin-right: 4px;
+  } /* Espacement checkbox */
+  .checkbox-group .custom-checkbox.Mui-checked {
+    color: var(--primary-color) !important;
+  }
+  .checkbox-group .MuiFormControlLabel-label {
+    font-size: 0.875rem !important;
+  } /* Taille label checkbox */
+  
+  /* Helper Text V2 (Date) */
+  .form-helper-text-v2 {
+    font-size: 0.75rem !important;
+    margin-left: 14px !important;
+    margin-top: 4px !important;
+  }
+  .form-helper-text-v2.Mui-error {
+    color: var(--warning-color) !important;
+  } /* Warning pour date passée */
+  
+  /* Boutons Footer V2 */
+  .btn-primary-v2,
+  .btn-secondary-v2 {
+    padding: 0.6rem 1.5rem !important;
+    font-size: 0.9rem !important;
+  }
+  .btn-secondary-v2 {
+    background-color: var(--gray-200) !important;
+    color: var(--gray-700) !important;
+    border-color: var(--gray-200) !important;
+  }
+  .btn-secondary-v2:hover {
+    background-color: var(--gray-300) !important;
+    border-color: var(--gray-300) !important;
+  }
+  
+  /* ALERTES (Succès / Erreur) */
+  .alert {
+    border-radius: var(--border-radius) !important;
+    border-width: 1px !important;
+    border-style: solid !important;
+    padding: 0.75rem 1rem !important;
+    margin-bottom: 1.5rem !important;
+    display: flex;
+    align-items: center;
+  }
+  .alert .MuiAlert-icon {
+    margin-right: 0.75rem !important;
+  }
+  .alert .MuiAlert-message {
+    font-size: 0.9rem !important;
+    line-height: 1.5;
+  }
+  .alert-error {
+    border-color: var(--danger-color) !important;
+    background-color: #fff5f5 !important;
+    color: #c53030 !important;
+  }
+  .alert-error .MuiAlert-icon {
+    color: var(--danger-color) !important;
+  }
+  .alert-success {
+    border-color: var(--success-color) !important;
+    background-color: #f0fff4 !important;
+    color: #2f855a !important;
+  }
+  .alert-success .MuiAlert-icon {
+    color: var(--success-color) !important;
+  }
+  
+  /* ÉTAT VIDE */
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--gray-600);
+  }
+  .empty-state-icon {
+    font-size: 4rem !important;
+    color: var(--gray-400) !important;
+    margin-bottom: 1rem;
+  }
+  .empty-state-text {
+    font-size: 1.1rem !important;
+    font-weight: 500 !important;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  /* LOADING */
+  .loading-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 40vh;
+    text-align: center;
+    color: var(--gray-600);
+  }
+  .loading-spinner {
+    color: var(--primary-color) !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .notifications-container {
+      padding: 0 0.5rem;
+    }
+    .notifications-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .notifications-paper {
+      padding: 1rem 1rem;
+    }
+    .filter-container {
+      flex-direction: column;
+    }
+    .modal-v2 .MuiDialog-paper {
+      margin: 1rem !important;
+      max-width: calc(100% - 2rem) !important;
+    }
+    .modal-content-v2,
+    .modal-footer-v2 {
+      padding: 1rem 1.5rem !important;
+    }
+    .notification-content {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .notification-actions {
+      margin-left: 0;
+      margin-top: 0.75rem;
+      width: 100%;
+      justify-content: flex-end;
+    }
+    .notification-details {
+      padding-right: 0;
+    }
+    /* Ajuster grid form sur mobile */
+    .modal-v2 .MuiGrid-container > .MuiGrid-item {
+      padding-left: 0 !important;
+    } /* Eviter double padding grid */
+    .modal-v2 .MuiGrid-container {
+      gap: 1rem 0;
+    } /* Espace vertical seulement */
+  }
+  
+  @media (max-width: 480px) {
+    .notifications-title {
+      font-size: 1.5rem !important;
+    }
+    .add-button {
+      width: 100%;
+      padding: 0.75rem !important;
+    }
+    .modal-footer-v2 {
+      flex-direction: column-reverse;
+      gap: 0.75rem;
+    }
+    .modal-footer-v2 .btn-primary-v2,
+    .modal-footer-v2 .btn-secondary-v2 {
+      width: 100%;
+    }
+    .notification-item {
+      padding: 1rem !important;
+    }
+  }
+  
+  /* Ajustement pour les petits écrans */
+  @media (max-height: 600px) {
+    .modal-v2 .MuiDialog-paper {
+      max-height: 95vh !important;
+    }
+  
+    .modal-content-v2 {
+      padding-bottom: 70px !important; /* Espace pour le footer */
+    }
+  }
+  
+  /* --- FIN notifications.css --- */

@@ -1,0 +1,10 @@
+node_modules/
+build/
+.dart_tool/
+.env
+.env.*
+*.log
+*.jks
+*.keystore
+key.properties
+local.properties
